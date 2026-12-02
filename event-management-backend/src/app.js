@@ -16,13 +16,37 @@ const alertRouter = require('./routes/alerts');
 
 const app = express();
 
-// Connect to DB
-connectDB();
+// Connect to DB outside test environment (tests manage their own in-memory DB)
+if (process.env.NODE_ENV !== 'test') {
+  connectDB();
+}
 
-// Middleware
-app.use(cors());
+const allowedOrigins = process.env.CORS_ORIGIN
+  ? process.env.CORS_ORIGIN.split(',').map((o) => o.trim()).filter(Boolean)
+  : null;
+
+app.use(
+  cors({
+    origin: allowedOrigins || true,
+  })
+);
 app.use(express.json());
-app.use(morgan('dev'));
+if (process.env.NODE_ENV !== 'test') {
+  app.use(morgan('dev'));
+}
+
+// Basic security headers
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  next();
+});
+
+// Health check
+app.get('/api/health', (_req, res) => {
+  res.json({ status: 'ok' });
+});
 
 // Public routes (auth)
 app.use('/api/auth', authRouter);

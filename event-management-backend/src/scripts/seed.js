@@ -64,6 +64,7 @@ const run = async () => {
       durationMinutes: 120,
       location: 'Online Zoom',
       capacity: 30,
+      activeSeats: 2,
     });
     await session.save();
     console.log('✅ Session created:', session.title);
@@ -82,15 +83,39 @@ const run = async () => {
       attendeeName: 'Alice Example',
       attendeeEmail: 'alice@example.com',
       status: 'reserved',
+      history: [
+        {
+          changedBy: organizer._id,
+          fromStatus: null,
+          toStatus: 'reserved',
+          note: 'Seeded reservation',
+        },
+      ],
     });
     await reg1.save();
 
+    const now = new Date();
     const reg2 = new Registration({
       session: session._id,
       attendeeName: 'Bob Example',
       attendeeEmail: 'bob@example.com',
       status: 'confirmed',
-      confirmedAt: new Date(),
+      confirmedAt: now,
+      history: [
+        {
+          changedBy: organizer._id,
+          fromStatus: null,
+          toStatus: 'reserved',
+          note: 'Seeded reservation',
+        },
+        {
+          changedBy: organizer._id,
+          fromStatus: 'reserved',
+          toStatus: 'confirmed',
+          note: 'Confirmed attendance',
+          at: now,
+        },
+      ],
     });
     await reg2.save();
 

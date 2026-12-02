@@ -1,12 +1,13 @@
-// src/controllers/alertController.js
 const Alert = require('../models/Alert');
-const Session = require('../models/Session');
 
-// GET /api/alerts – list capacity alerts (organizer only)
+// GET /api/alerts – list active capacity alerts (organizer only)
 exports.listAlerts = async (req, res, next) => {
   try {
-    const alerts = await Alert.find({ dismissedAt: null })
-      .populate('session', 'title capacity')
+    const alerts = await Alert.find({
+      dismissedAt: null,
+      activeCycle: true,
+    })
+      .populate('session', 'title capacity activeSeats event')
       .sort({ createdAt: -1 });
     res.json(alerts);
   } catch (err) {
