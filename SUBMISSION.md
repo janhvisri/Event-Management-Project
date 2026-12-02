@@ -1,9 +1,9 @@
 # Event Registration System — Submission
 
 ## Links
-- **GitHub Repository**: `<Add your public GitHub repository URL here>`
-- **Live Application URL**: `<Add your deployed Vercel frontend URL here>`
-- **Backend API URL**: `<Add your deployed Render backend URL here>`
+- **GitHub Repository**: https://github.com/janhvisri/Event-Management-Project
+- **Live Application URL**: https://event-management-project-hazel.vercel.app/login
+- **Backend API URL**: https://event-management-project-1-o37j.onrender.com
 
 ## Demo Credentials
 > Run `npm run seed` in `event-management-backend` to populate these accounts and sample data.
